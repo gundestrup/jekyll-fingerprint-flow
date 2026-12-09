@@ -12,10 +12,13 @@ module Jekyll
     class Configuration
       DEFAULT_POST_WRITE_PRIORITY = 12
       POST_WRITE_PRIORITIES = (11..19)
+      # Fonts are excluded: they are consumed via CSS url()/@font-face, which
+      # this plugin intentionally does not rewrite — tagging a preload href
+      # while the CSS reference stays bare produces two cache keys and a
+      # double download. Re-add per site via `extensions:` if needed.
       DEFAULT_EXTENSIONS = %w[
         css js mjs map json xml webmanifest
         png jpg jpeg gif webp avif svg ico
-        woff woff2 ttf otf eot
         mp4 webm mp3 wav ogg pdf txt
       ].freeze
 

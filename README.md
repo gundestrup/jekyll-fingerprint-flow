@@ -93,8 +93,11 @@ A URL is tagged only when **all** of these hold:
 
 - it is local (no scheme, no `//`, not `data:`/`mailto:`/…)
 - its extension is in the allowlist (`css js mjs map json xml webmanifest
-  png jpg jpeg gif webp avif svg ico woff woff2 ttf otf eot mp4 webm mp3
-  wav ogg pdf txt`)
+  png jpg jpeg gif webp avif svg ico mp4 webm mp3 wav ogg pdf txt`).
+  Font files (`woff woff2 ttf otf eot`) are deliberately excluded: they are
+  consumed via CSS `url()`/`@font-face`, which is not rewritten, so tagging a
+  font `<link rel="preload">` would create a second cache key and a double
+  download. Re-add via `extensions:` if a site really needs it
 - its target resolves to a real file within `_site` (root-relative paths honor
   `baseurl`; relative paths honor a local `<base href>` when present, otherwise
   resolve from the generated document's directory)

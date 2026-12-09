@@ -166,6 +166,21 @@ RSpec.describe Jekyll::FingerprintFlow::UrlTagger do
     end
   end
 
+  it "skips font files so @font-face and preload URLs stay identical" do
+    with_site_dir do |dest|
+      File.write(File.join(dest, "font.woff2"), "x")
+      expect(tagger_for(dest).tag("/font.woff2", html_dir: dest)).to be_nil
+    end
+  end
+
+  it "fingerprints fonts again when re-added via extensions" do
+    with_site_dir do |dest|
+      File.write(File.join(dest, "font.woff2"), "x")
+      tagger = tagger_for(dest, config: { "fingerprint_flow" => { "extensions" => ["woff2"] } })
+      expect(tagger.tag("/font.woff2", html_dir: dest)).to start_with("/font.woff2?v=")
+    end
+  end
+
   it "does not resolve relative paths outside the destination" do
     Dir.mktmpdir("fingerprint-review") do |root|
       dest = File.join(root, "_site")
